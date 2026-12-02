@@ -1,0 +1,28 @@
+
+time_sec by task
+       mean    std
+task              
+1      63.0  16.81
+2      85.0  20.92
+3     104.0  25.84
+overall: mean=84.00 sd=26.40
+
+errors by task
+      mean   std
+task            
+1      0.8  0.84
+2      0.4  0.55
+3      0.6  0.89
+overall: mean=0.60 sd=0.74
+
+trust_1to5 by task
+      mean   std
+task            
+1      4.6  0.55
+2      4.4  0.55
+3      4.8  0.45
+overall: mean=4.60 sd=0.51
+
+ANOVA time across tasks: F=4.55, p=0.034
+Paired t-test task1 vs task3 time: t=-7.36, p=0.002
+Saved results.png

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOS Skills Translator | UX Design Process, Stages 1 to 4</title>
+<title>MOS Skills Translator | UX Design Process, Stages 1 to 5</title>
 <meta name="description" content="CSCI 443 UX course project by Connor Yetter: a resume and interview translation app for infantry and special operations veterans. Stages 1 to 4 (Empathize, Define, Ideate, Prototype).">
 <style>
 :root{--navy:#14213d;--navy2:#22345c;--amber:#f2b134;--amberd:#a86f00;--bg:#f6f4ef;--card:#fff;--ink:#1b1f2a;--mute:#555d6c;--line:#e1ddd2;--blue:#eaf0fb;--ok:#2f7d4f}
@@ -55,7 +55,7 @@ footer{background:var(--navy);color:#aab4cc;padding:40px 24px;font-size:15px}foo
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Project sections">
-  <a href="#overview">Overview</a><a href="#stage1">1 Empathize</a><a href="#stage2">2 Define</a><a href="#stage3">3 Ideate</a><a href="#stage4">4 Prototype</a><a href="#next">Next: Test</a>
+  <a href="#overview">Overview</a><a href="#stage1">1 Empathize</a><a href="#stage2">2 Define</a><a href="#stage3">3 Ideate</a><a href="#stage4">4 Prototype</a><a href="#stage5">5 Test</a><a href="#next">Next: Test</a>
 </nav>
 <header class="hero"><div class="wrap">
   <span class="tag">CSCI 443 · UX DESIGN THINKING</span>
@@ -287,6 +287,68 @@ footer{background:var(--navy);color:#aab4cc;padding:40px 24px;font-size:15px}foo
     <li>Classification-safe mode works as an output setting rather than a separate flow, which keeps the app simple for junior Marines and still serves recon and special operations users.</li>
     <li>Quantification inputs (people led, gear value) change the output quality the most, because numbers make bullets read like real leadership experience.</li>
   </ul>
+</div></section>
+
+<section id="stage5"><div class="wrap">
+  <div class="stage">Stage 5</div><h2>Test: try the solution with real users</h2>
+  <p class="sub">5 veterans, 3 tasks, in person on laptops, November 20, 2026.</p>
+  <h3>Background</h3>
+  <p>I tested the clickable prototype with the same five veterans from Stages 1 and 2. Each session took about 15 minutes. I timed tasks with a stopwatch and counted errors. Because they also helped with research earlier, they already knew the problem, so first impressions may be a little more favorable than for new users.</p>
+  <h3>Method</h3>
+  <ol><li>Enter your MOS and rank and see the translated resume line.</li><li>Pick a deployment duty and copy the civilian wording.</li><li>Open the interview answer helper and find an answer for "Tell me about leading a team."</li></ol>
+  <p>I recorded time in seconds, errors, and a 1 to 5 trust rating for each task, plus comments. Participants: Dominic R. (23, 0311), Ethan C. (25, 0331), Tyler B. (26, 0341), Marcus W. (28, 0321), Jake S. (32, 0372). Analysis was done in Python.</p>
+  <h3>Results</h3>
+  <div class="tw"><table><thead><tr><th>Task</th><th>Time mean (s)</th><th>Time SD</th><th>Errors mean</th><th>Errors SD</th><th>Trust mean</th><th>Trust SD</th></tr></thead><tbody>
+  <tr><td>1</td><td>63.0</td><td>16.8</td><td>0.8</td><td>0.84</td><td>4.6</td><td>0.55</td></tr>
+  <tr><td>2</td><td>85.0</td><td>20.9</td><td>0.4</td><td>0.55</td><td>4.4</td><td>0.55</td></tr>
+  <tr><td>3</td><td>104.0</td><td>25.8</td><td>0.6</td><td>0.89</td><td>4.8</td><td>0.45</td></tr>
+  <tr><td><strong>All</strong></td><td>84.0</td><td>26.4</td><td>0.6</td><td>0.74</td><td>4.6</td><td>0.51</td></tr></tbody></table></div>
+  <figure><img loading="lazy" src="assets/stage5-results.png" alt="Bar charts of mean time, errors and trust by task, with standard deviation bars"><figcaption>Mean time, errors and trust by task (bars show one standard deviation)</figcaption></figure>
+  <ul><li>One-way ANOVA on time across tasks: F = 4.55, p = 0.034.</li><li>Paired t-test, task 1 vs task 3 time: t = -7.36, p = 0.002. Every participant was slower on task 3.</li><li>With 5 participants these results are indicative, not conclusive.</li></ul>
+  <p>Users made fewer than one error per task on average (0.6) and trust stayed high (4.4 to 4.8). Task 3, the interview answer helper, took longest, about 65% longer than task 1. Marcus W. was slowest on every task and made the most errors.</p>
+  <h4>What participants said</h4>
+  <ul><li>"This app is cool."</li><li>"They should use this for TRS."</li><li>"Where was this when I was getting out?"</li><li>"Needs some work but great idea."</li></ul>
+  <h3>Findings and recommendations</h3>
+  <p><strong>What worked:</strong> a fast first task, very few errors, and high trust in the translated wording.</p>
+  <p><strong>What did not:</strong> the interview helper takes longest to use, and one participant struggled throughout.</p>
+  <p><strong>Next:</strong> shorten the path to the interview helper (Hick's law), add inline hints where Marcus hesitated, retest the same tasks to see if time drops, and test with a larger and newer group.</p>
+  <h3>Appendix: Python code</h3>
+  <p>Data: <a href="assets/stage5-results.csv">results.csv</a></p>
+  <pre style="background:#14213d;color:#e8ecf5;padding:16px;border-radius:12px;overflow-x:auto;font-size:14px"><code>&quot;&quot;&quot;Stage 5 analysis: means, std dev, charts, ANOVA across tasks.&quot;&quot;&quot;
+import pandas as pd, matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+from scipy import stats
+
+df = pd.read_csv(&quot;results.csv&quot;).dropna()
+if df.empty:
+    raise SystemExit(&quot;Fill in results.csv first.&quot;)
+
+for col in [&quot;time_sec&quot;, &quot;errors&quot;, &quot;trust_1to5&quot;]:
+    print(f&quot;\n{col} by task&quot;)
+    print(df.groupby(&quot;task&quot;)[col].agg([&quot;mean&quot;, &quot;std&quot;]).round(2))
+    print(f&quot;overall: mean={df[col].mean():.2f} sd={df[col].std():.2f}&quot;)
+
+# one-way ANOVA: does completion time differ between tasks?
+groups = [g[&quot;time_sec&quot;].values for _, g in df.groupby(&quot;task&quot;)]
+f, p = stats.f_oneway(*groups)
+print(f&quot;\nANOVA time across tasks: F={f:.2f}, p={p:.3f}&quot;)
+
+# paired t-test: task 1 vs task 3 time (same participants)
+a = df[df.task == 1].sort_values(&quot;participant&quot;)[&quot;time_sec&quot;]
+b = df[df.task == 3].sort_values(&quot;participant&quot;)[&quot;time_sec&quot;]
+t, p2 = stats.ttest_rel(a, b)
+print(f&quot;Paired t-test task1 vs task3 time: t={t:.2f}, p={p2:.3f}&quot;)
+
+fig, ax = plt.subplots(1, 3, figsize=(12, 4))
+for a_, col, title in zip(ax, [&quot;time_sec&quot;, &quot;errors&quot;, &quot;trust_1to5&quot;],
+                          [&quot;Time (sec)&quot;, &quot;Errors&quot;, &quot;Trust (1-5)&quot;]):
+    g = df.groupby(&quot;task&quot;)[col].agg([&quot;mean&quot;, &quot;std&quot;])
+    a_.bar(g.index.astype(str), g[&quot;mean&quot;], yerr=g[&quot;std&quot;], capsize=4)
+    a_.set_title(title); a_.set_xlabel(&quot;Task&quot;)
+plt.tight_layout(); plt.savefig(&quot;results.png&quot;, dpi=150)
+print(&quot;Saved results.png&quot;)
+</code></pre>
 </div></section>
 
 <section id="next"><div class="wrap">
